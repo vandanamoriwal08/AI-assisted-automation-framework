@@ -1,0 +1,8 @@
+{
+  "validApplicant": {
+    "name": "Test Applicant",
+    "email": "qa.synthetic@example.test",
+    "mobile": "9000000001",
+    "monthlyIncome": 75000
+  }
+}
