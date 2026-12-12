@@ -1,0 +1,23 @@
+name: Web Playwright Tests
+on:
+  pull_request:
+  push:
+    branches: [main, 'feature/**']
+jobs:
+  web-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: credit-card-enterprise-qa/package-lock.json
+      - run: npm ci
+        working-directory: credit-card-enterprise-qa
+      - run: npx playwright install --with-deps chromium
+        working-directory: credit-card-enterprise-qa
+      - run: npm run test:web
+        working-directory: credit-card-enterprise-qa
+        env:
+          BASE_URL: ${{ secrets.QA_BASE_URL }}
