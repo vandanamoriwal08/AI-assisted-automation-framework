@@ -1,0 +1,19 @@
+name: Android Appium Tests
+on:
+  workflow_dispatch:
+jobs:
+  android-tests:
+    # Use an organization-approved self-hosted runner with Android SDK, emulator/device and Appium prerequisites.
+    runs-on: [self-hosted, android, qa]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+        working-directory: credit-card-enterprise-qa
+      - run: npm run test:mobile
+        working-directory: credit-card-enterprise-qa
+        env:
+          DEVICE_NAME: ${{ vars.ANDROID_DEVICE_NAME }}
+          APP_PATH: ${{ vars.ANDROID_APP_PATH }}
