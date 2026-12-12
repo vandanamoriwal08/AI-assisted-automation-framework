@@ -1,0 +1,11 @@
+ID,Platform,Scenario,Expected result,Priority
+CC-WEB-001,Web,Submit application with valid synthetic data,Application reference displayed,P1
+CC-WEB-002,Web,Submit with missing mandatory name,Inline validation shown,P1
+CC-WEB-003,Web,Enter invalid email,Email validation shown,P2
+CC-WEB-004,Web,Submit without consent,Submission blocked,P1
+CC-WEB-005,Web,Submit duplicate application,Duplicate safely rejected,P1
+CC-MOB-001,Android,Submit valid application,Application reference displayed,P1
+CC-MOB-002,Android,Leave mandatory field blank,Inline validation shown,P1
+CC-MOB-003,Android,Rotate device during entry,Entered data retained or graceful handling,P2
+CC-API-001,API,Submit malformed payload,4xx validation response,P1
+CC-SEC-001,Web/Mobile,Inspect logs for sensitive data,No PAN/CVV/OTP/credentials in logs,P1
