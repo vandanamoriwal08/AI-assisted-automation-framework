@@ -1,0 +1,30 @@
+name: ParaBank Playwright Smoke Tests
+on:
+  push:
+    branches: [ 'feature/credit-card-enterprise-qa' ]
+    paths:
+      - 'credit-card-enterprise-qa/**'
+      - '.github/workflows/parabank-playwright.yml'
+  workflow_dispatch:
+jobs:
+  parabank-smoke:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: credit-card-enterprise-qa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:web
+        env:
+          BASE_URL: https://parabank.parasoft.com/parabank
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parabank-playwright-report
+          path: credit-card-enterprise-qa/playwright-report/
+          retention-days: 14
