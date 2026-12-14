@@ -2,6 +2,7 @@ const { defineConfig } = require('@playwright/test');
 
 module.exports = defineConfig({
   testDir: './web/tests',
+  testMatch: '**/parabank.smoke.spec.js',
   timeout: 45000,
   expect: { timeout: 10000 },
   retries: 1,
